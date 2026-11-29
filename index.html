@@ -964,7 +964,7 @@ function render(){
   const hn=$("#heroNote");
   if(hn) hn.textContent=t("hero.note")
       .replace("{n}",TOPICS.reduce((s,x)=>s+weekCount(x.id),0))
-      .replace("{m}",TOPICS.length);
+      .replace("{m}",TOPICS.filter(x=>weekCount(x.id)>0).length);
 
   $("#chans").innerHTML=CHANS.map(c=>
     `<a class="chan" href="#digest" data-link="${c.k}"><b>${c[L]}</b></a>`).join("");
