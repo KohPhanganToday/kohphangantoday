@@ -151,6 +151,14 @@ table.phr td.tr{direction:ltr;unicode-bidi:isolate;color:var(--lagoon);white-spa
   table.phr td.th{font-size:14.5px}
 }
 @media print{.bar{display:none}body{background:#fff;color:#000}p,li,td{color:#000}}
+
+/* Touch targets. A link inside flowing text is only as tall as its line, which
+   on a phone is 14-17px - too small to hit, and worst of all on the emergency
+   numbers. The padding enlarges the hit area and the negative margin keeps the
+   text sitting where it did, so nothing reflows. */
+a[href^="tel:"],p.checked a[href^="mailto:"]{display:inline-block;padding:5px 6px;margin:-5px -4px;border-radius:6px}
+a[href^="tel:"]:hover{background:rgba(87,216,196,.10)}
+td.n a{padding:7px 8px;margin:-7px -6px}
 </style>
 </head>
 <body>

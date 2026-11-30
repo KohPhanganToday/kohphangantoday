@@ -186,6 +186,22 @@ section{padding:70px 0;scroll-margin-top:82px}
 #dayTabs.pre{min-height:46px}
 #evGrid.pre{min-height:420px}
 @media(max-width:900px){#topicGrid.pre{min-height:980px}#evGrid.pre{min-height:620px}}
+
+/* The nav strip is hidden entirely below 1140px and is a row of twelve 13px
+   links above it, so these two destinations were effectively unreachable.
+   They get real cards in the body instead. */
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.jump a{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--deep);
+  border-radius:15px;padding:18px 20px;text-decoration:none;color:var(--sand);
+  transition:border-color .15s,transform .15s}
+.jump a:hover{border-color:rgba(87,216,196,.55);transform:translateY(-2px)}
+.jump .ji{flex:0 0 auto;font-size:27px;line-height:1}
+.jump b{display:block;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em}
+.jump span.d{display:block;color:var(--dim);font-size:13.5px;margin-top:3px}
+.jump .arr{margin-inline-start:auto;color:var(--lagoon);font-size:19px;flex:0 0 auto}
+html[dir="rtl"] .jump .arr{transform:scaleX(-1)}
+@media(max-width:720px){.jump{grid-template-columns:1fr;gap:11px}
+  .jump a{padding:16px 17px}.jump b{font-size:16px}}
 .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:900px){.topics{grid-template-columns:repeat(2,1fr)}}
 .tile{position:relative;overflow:hidden;text-align:start;border:1px solid var(--line);background:var(--deep);
@@ -292,6 +308,15 @@ body.live .demo-only{display:none!important}
   body{background:#fff;color:#000}
   .card,.tile,.ev,.live,.school,.digest{border-color:#ccc;background:#fff}
 }
+
+/* Touch targets. A link inside flowing text is only as tall as its line, which
+   on a phone is 14-17px - too small to hit, and worst of all on the emergency
+   numbers. The padding enlarges the hit area and the negative margin keeps the
+   text sitting where it did, so nothing reflows. */
+a[href^="tel:"]{display:inline-block;padding:5px 6px;margin:-5px -4px;border-radius:6px}
+a[href^="tel:"]:hover{background:rgba(87,216,196,.10)}
+a.evlink{display:inline-block;padding:5px 2px;margin:-5px -2px}
+a.maplink{display:inline-block;padding:5px 4px;margin:-5px -4px}
 </style>
 <script src="events.js"></script>
 <script type="application/ld+json">
@@ -494,6 +519,21 @@ body.live .demo-only{display:none!important}
   <div class="topics pre" id="topicGrid"></div>
 </section>
 
+<section id="more" style="padding-top:0">
+  <div class="jump">
+    <a href="thailand.html">
+      <span class="ji" aria-hidden="true">🇹🇭</span>
+      <span><b data-i18n="jump.t1">The rest of Thailand</b><span class="d" data-i18n="jump.d1">Twelve places, where to stay and when to go</span></span>
+      <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="groups.html">
+      <span class="ji" aria-hidden="true">💬</span>
+      <span><b data-i18n="jump.t2">WhatsApp groups</b><span class="d" data-i18n="jump.d2">Groups for travellers, by place. Free to join</span></span>
+      <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</section>
+
 <section id="today" style="padding-top:0">
   <div class="head"><div><h2 data-i18n="today.h2">Today on the island</h2>
     <p data-i18n="today.lead">What runs every week, by day. One-off events appear here as they come in.</p></div></div>
@@ -639,7 +679,7 @@ en:{
  "foot.l1":"Add an event","foot.l2":"Sell classes","foot.l3":"Teach online",
  "foot.l4":"WhatsApp group","foot.l5":"Telegram",
  "foot.note":"© 2026 Koh Phangan Today · Surat Thani, Thailand · <a href=\"legal.html#privacy\">Privacy</a> · <a href=\"legal.html#terms\">Terms</a>",
- "nav.guide":"Island guide","nav.thailand":"Thailand","nav.groups":"WhatsApp groups","nav.places":"Places","nav.food":"Where to eat","nav.services":"Bars &amp; services","nav.help":"Help",
+ "nav.guide":"Island guide","nav.thailand":"Thailand","nav.groups":"WhatsApp groups","jump.t1":"The rest of Thailand","jump.d1":"Twelve places, where to stay and when to go","jump.t2":"WhatsApp groups","jump.d2":"Groups for travellers, by place. Free to join","nav.places":"Places","nav.food":"Where to eat","nav.services":"Bars &amp; services","nav.help":"Help",
  "a11y.skip":"Skip to content",
  "nojs":"This page needs JavaScript to show today's listings.",
  "a11y.lang":"Language"
@@ -699,7 +739,7 @@ he:{
  "foot.l1":"הוספת אירוע","foot.l2":"מכירת שיעורים","foot.l3":"ללמד אונליין",
  "foot.l4":"קבוצת וואטסאפ","foot.l5":"טלגרם",
  "foot.note":"© 2026 Koh Phangan Today · קופנגן, סוראת תאני · <a href=\"legal.html?lang=he#privacy\">פרטיות</a> · <a href=\"legal.html?lang=he#terms\">תנאי שימוש</a>",
- "nav.guide":"מדריך האי","nav.thailand":"תאילנד","nav.groups":"קבוצות וואטסאפ","nav.places":"מקומות באי","nav.food":"איפה אוכלים","nav.services":"ברים ושירותים","nav.help":"עזרה",
+ "nav.guide":"מדריך האי","nav.thailand":"תאילנד","nav.groups":"קבוצות וואטסאפ","jump.t1":"כל השאר בתאילנד","jump.d1":"שנים עשר מקומות, איפה לישון ומתי לבוא","jump.t2":"קבוצות וואטסאפ","jump.d2":"קבוצות למטיילים, לפי מקום. חינם להצטרף","nav.places":"מקומות באי","nav.food":"איפה אוכלים","nav.services":"ברים ושירותים","nav.help":"עזרה",
  "a11y.skip":"דילוג לתוכן",
  "nojs":"הדף הזה צריך JavaScript כדי להציג את האירועים של היום.",
  "a11y.lang":"שפה"
