@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var l=null;
+ try{l=new URL(location.href).searchParams.get("lang")}catch(e){}
+ if(!l){try{l=localStorage.getItem("it_lang")}catch(e){}}
+ if(!l&&navigator.language&&navigator.language.toLowerCase().indexOf("he")===0)l="he";
+ var h=document.documentElement,he=(l==="he");h.lang=he?"he":"en";h.dir=he?"rtl":"ltr";})();
+</script>
+<title>WhatsApp groups &mdash; Koh Phangan Today</title>
+<meta name="description" content="WhatsApp groups for travellers in Thailand, by destination. Free to join.">
+<meta name="theme-color" content="#0A2C31">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kohphangantoday.com/groups.html">
+<link rel="alternate" hreflang="en" href="https://kohphangantoday.com/groups.html?lang=en">
+<link rel="alternate" hreflang="he" href="https://kohphangantoday.com/groups.html?lang=he">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koh Phangan Today">
+<meta property="og:title" content="WhatsApp groups for Thailand">
+<meta property="og:description" content="Groups for travellers, by destination. Free to join.">
+<meta property="og:image" content="https://kohphangantoday.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2C31'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23FFC247'/%3E%3Cpath d='M6 45c6-5 11-5 17 0s11 5 17 0 11-5 18 0' stroke='%2357D8C4' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600&family=Rubik:wght@500;700;800&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0A2C31;--deep:#071F23;--line:#1C4A50;--sand:#F1E6D2;--dim:#A8B8B4;
+  --coral:#FF6B5A;--lagoon:#57D8C4;--mango:#FFC247;--wa:#25D366;
+  --display:"Bricolage Grotesque",sans-serif;--body:"Inter Tight",Arial,sans-serif}
+html[lang="he"]{--display:"Rubik",sans-serif;--body:"Assistant",Arial,sans-serif}
+html[lang="en"] .he{display:none!important}
+html[lang="he"] .en{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--sand);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--lagoon)}
+.bar{position:sticky;top:0;z-index:40;background:rgba(7,31,35,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+.logo{display:flex;align-items:baseline;gap:7px;text-decoration:none;color:var(--sand);
+  font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em;flex:0 0 auto;direction:ltr}
+.logo span{color:var(--lagoon);font-size:12px;font-weight:700;letter-spacing:.06em}
+.bar-end{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;padding:7px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--lagoon);color:var(--deep);font-weight:600}
+.cta{background:var(--coral);color:#180705;font-weight:600;padding:10px 17px;border-radius:9px;
+  text-decoration:none;font-size:14px;white-space:nowrap;display:inline-block}
+.cta:hover{filter:brightness(1.08)}
+.top{padding:46px 0 6px}
+.kicker{font-size:12.5px;color:var(--mango);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+html[lang="he"] .kicker{letter-spacing:normal;text-transform:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,52px);line-height:1.04;letter-spacing:-.03em;margin-top:10px}
+.lede{margin-top:16px;color:var(--dim);font-size:16.5px;max-width:62ch}
+/* The chips and the list are drawn by JavaScript, so their space is held
+   open from the first paint - otherwise everything under them jumps down
+   the moment the script runs. */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;min-height:37px}
+#list{min-height:48vh}
+.chip{background:none;border:1px solid var(--line);color:var(--dim);font:inherit;font-size:13.5px;
+  padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--lagoon);border-color:var(--lagoon);color:var(--deep);font-weight:600}
+h2.dest{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;margin:36px 0 2px;color:var(--lagoon)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:11px;margin-top:13px}
+.g{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:13px;
+  padding:14px 16px;background:var(--deep);text-decoration:none;color:var(--sand);
+  transition:border-color .15s,transform .15s}
+.g:hover{border-color:rgba(37,211,102,.55);transform:translateY(-2px)}
+.g .ic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--wa);
+  display:grid;place-items:center}
+.g .ic svg{width:23px;height:23px;display:block}
+.g .txt{flex:1;min-width:0}
+.g b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.g .sub{color:var(--dim);font-size:12.5px;margin-top:2px}
+.g .join{flex:0 0 auto;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.42);
+  color:var(--wa);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.note{margin-top:38px;background:rgba(255,194,71,.07);border:1px solid rgba(255,194,71,.28);
+  border-radius:12px;padding:17px 19px;font-size:14.5px;color:var(--sand);max-width:72ch}
+.none{margin-top:34px;border:1px dashed var(--line);border-radius:13px;padding:30px 24px;color:var(--dim);
+  font-size:15px;max-width:62ch}
+footer{padding:40px 0 60px;margin-top:48px;border-top:1px solid var(--line)}
+footer p{color:var(--dim);font-size:12.5px}
+footer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){.wrap{padding:0 18px}.top{padding:34px 0 4px}.bar-end .cta{display:none}
+  .list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="logo" href="index.html">KOH PHANGAN <span>TODAY</span></a>
+  <div class="bar-end">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="bEn" onclick="setLang('en',1)" aria-pressed="true">EN</button>
+      <button id="bHe" onclick="setLang('he',1)" aria-pressed="false">&#1506;&#1489;</button>
+    </div>
+    <a class="cta" href="index.html"><span class="en">What's on today</span><span class="he">מה קורה היום</span></a>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="kicker"><span class="en">WhatsApp</span><span class="he">וואטסאפ</span></div>
+    <h1><span class="en">The groups.</span><span class="he">הקבוצות.</span></h1>
+    <p class="lede en">Groups for travellers in Thailand, by place. Free, and you leave whenever you like.</p>
+    <p class="lede he">קבוצות למטיילים בתאילנד, לפי מקום. חינם, ויוצאים מתי שרוצים.</p>
+    <div class="chips" id="chips" role="group"></div>
+  </div>
+
+  <main id="list"></main>
+
+  <div class="note">
+    <span class="en"><b>Before you join:</b> in a WhatsApp group every member can see every other member's phone number, and anyone can post. If that is not for you, the daily list on this site needs no group and no sign-up.</span>
+    <span class="he"><b>לפני שמצטרפים:</b> בקבוצת וואטסאפ כל חבר רואה את מספר הטלפון של כל שאר החברים, וכל אחד יכול לכתוב. אם זה לא בשבילכם, הרשימה היומית באתר לא דורשת קבוצה ולא הרשמה.</span>
+  </div>
+
+  <footer><p>
+    <a href="index.html">Koh Phangan Today</a> &middot;
+    <a href="thailand.html"><span class="en">Thailand</span><span class="he">תאילנד</span></a> &middot;
+    <a href="guide.html"><span class="en">The island guide</span><span class="he">מדריך האי</span></a> &middot;
+    <a href="legal.html"><span class="en">Privacy &amp; terms</span><span class="he">פרטיות ותנאים</span></a>
+  </p></footer>
+</div>
+
+<script src="groups.js"></script>
+<script>
+var LANG="en", FILTER="";
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+var WA='<svg viewBox="0 0 24 24" fill="#071F23" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+
+var T={
+ en:{all:"All", by:"by destination", join:"Join the group",
+   empty:"No groups are open yet.",
+   emptyP:"They go up here the moment each one exists - nothing on this page is a button that leads nowhere.",
+   emptyF:"Nothing in that category yet."},
+ he:{all:"הכל", by:"לפי יעד", join:"צרפו אותי לקבוצה",
+   empty:"עדיין לא נפתחו קבוצות.",
+   emptyP:"הן עולות לכאן ברגע שכל אחת קיימת — אין בדף הזה כפתור שלא מוביל לשום מקום.",
+   emptyF:"בקטגוריה הזאת עדיין אין כלום."}
+};
+function t(k){ return T[LANG][k] }
+function typeName(k){
+  var x=(window.GROUP_TYPES||[]).filter(function(y){return y.k===k})[0];
+  return x? x[LANG] : k;
+}
+
+function renderChips(){
+  var c=$("#chips"), out='<button class="chip" data-f="" aria-pressed="'+(FILTER===""?"true":"false")+'">'+esc(t("all"))+'</button>';
+  (window.GROUP_TYPES||[]).forEach(function(ty){
+    // a filter with nothing behind it is not offered
+    var any=(window.GROUPS||[]).some(function(g){return g.t===ty.k && g.url});
+    if(!any) return;
+    out+='<button class="chip" data-f="'+ty.k+'" aria-pressed="'+(FILTER===ty.k?"true":"false")+'">'+esc(ty[LANG])+'</button>';
+  });
+  c.innerHTML=out;
+  c.querySelectorAll(".chip").forEach(function(b){
+    b.onclick=function(){ FILTER=b.dataset.f; renderChips(); renderList() };
+  });
+}
+
+function renderList(){
+  var L=LANG, live=(window.GROUPS||[]).filter(function(g){return g.url});
+  var m=$("#list");
+  if(!live.length){
+    m.innerHTML='<div class="none"><b>'+esc(t("empty"))+'</b><br>'+esc(t("emptyP"))+'</div>';
+    return;
+  }
+  var shown=live.filter(function(g){ return !FILTER || g.t===FILTER });
+  if(!shown.length){ m.innerHTML='<div class="none">'+esc(t("emptyF"))+'</div>'; return }
+  var out="";
+  (window.GROUP_DESTS||[]).forEach(function(d){
+    var rows=shown.filter(function(g){return g.d===d.id});
+    if(!rows.length) return;                 // a destination with no live group is left out
+    out+='<h2 class="dest">'+esc(d[L])+'</h2><div class="list">';
+    rows.forEach(function(g){
+      out+='<a class="g" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'
+        +'<span class="ic">'+WA+'</span>'
+        +'<span class="txt"><b>'+esc(g[L])+'</b><span class="sub">'+esc(typeName(g.t))+'</span></span>'
+        +'<span class="join">'+esc(t("join"))+'</span></a>';
+    });
+    out+='</div>';
+  });
+  m.innerHTML=out;
+}
+
+function setLang(l,push){
+  LANG=(l==="he")?"he":"en";
+  var h=document.documentElement, he=(LANG==="he");
+  h.lang=he?"he":"en"; h.dir=he?"rtl":"ltr";
+  $("#bEn").setAttribute("aria-pressed",String(!he));
+  $("#bHe").setAttribute("aria-pressed",String(he));
+  document.title = he ? "קבוצות וואטסאפ — Koh Phangan Today" : "WhatsApp groups — Koh Phangan Today";
+  try{ localStorage.setItem("it_lang",h.lang) }catch(e){}
+  if(push){ try{ var u=new URL(location.href); u.searchParams.set("lang",h.lang);
+                 history.replaceState(null,"",u) }catch(e){} }
+  renderChips(); renderList();
+}
+(function(){
+  var l=null;
+  try{ l=new URL(location.href).searchParams.get("lang") }catch(e){}
+  if(!l){ try{ l=localStorage.getItem("it_lang") }catch(e){} }
+  if(!l && navigator.language && navigator.language.toLowerCase().indexOf("he")===0) l="he";
+  setLang(l==="he"?"he":"en",0);
+})();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "528edc12440c48e8b5cb6951ded1c1e4"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

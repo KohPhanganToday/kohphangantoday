@@ -169,4 +169,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kohphangantoday.com/event.html?id=bachata-thursday"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://kohphangantoday.com/event.html?id=bachata-thursday&amp;lang=he"/>
   </url>
+  <url><loc>https://kohphangantoday.com/thailand.html</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohphangantoday.com/thailand.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kohphangantoday.com/thailand.html?lang=he"/></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=bangkok</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=chiangmai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=pai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=chiangrai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=samui</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=kohtao</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=kohchang</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=krabi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=phiphi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=kohlanta</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=phuket</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/groups.html</loc><changefreq>weekly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohphangantoday.com/groups.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kohphangantoday.com/groups.html?lang=he"/></url>
 </urlset>
