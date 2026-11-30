@@ -125,7 +125,7 @@ p{margin:0}
 @media(max-width:430px){.bar-end .cta{display:none}}
 
 /* hero */
-.hero{padding:76px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:end}
+.hero{padding:76px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:start}
 .hero h1{max-width:11ch}
 html[lang="he"] .hero h1{max-width:14ch}
 .hero .sub{margin-top:22px;font-size:18px;color:var(--dim);max-width:44ch}
@@ -134,6 +134,9 @@ html[lang="he"] .hero h1{max-width:14ch}
 
 /* live panel */
 .live{border:1px solid var(--line);border-radius:16px;background:var(--deep);padding:20px 20px 12px}
+/* On a busy day this panel held 23 events and ran to 2283px, which dragged
+   the whole first screen with it. It scrolls past about six instead. */
+#nowList{max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
 .live .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;gap:10px}
 .live .top b{font-family:var(--display);font-size:15px}
 .live .top span{font-size:12px;color:var(--mango);white-space:nowrap}
@@ -467,8 +470,6 @@ a.maplink{display:inline-block;padding:5px 4px;margin:-5px -4px}
     <a href="services.html" data-i18n="nav.services">Bars &amp; services</a>
     <a href="#school" data-i18n="nav.school">Dance school</a>
     <a href="guide.html" data-i18n="nav.guide">Island guide</a>
-    <a href="thailand.html" data-i18n="nav.thailand">Thailand</a>
-    <a href="groups.html" data-i18n="nav.groups">Groups</a>
     <a href="help.html" data-i18n="nav.help">Help</a>
     <a href="#host" data-i18n="nav.host">For hosts</a>
     <a href="#digest" data-i18n="nav.digest">Daily digest</a>
@@ -488,8 +489,9 @@ a.maplink{display:inline-block;padding:5px 4px;margin:-5px -4px}
       <h1 data-i18n="hero.h1">Everything happening on the island, today.</h1>
       <p class="sub" data-i18n="hero.sub">Classes, ceremonies, jams, markets and parties across Koh Phangan — collected every morning, sorted by topic, and searchable by how you want to feel.</p>
       <div class="row">
-        <a class="cta" href="#digest" data-i18n="hero.cta1">Join the daily digest</a>
-        <a class="cta ghost" href="#topics" data-i18n="hero.cta2">Browse by topic</a>
+        <a class="cta" href="#topics" data-i18n="hero.cta2">Browse by topic</a>
+        <a class="cta ghost" href="thailand.html" data-i18n="nav.thailand">All of Thailand</a>
+        <a class="cta ghost" href="groups.html" data-i18n="nav.groups">WhatsApp groups</a>
       </div>
       <p class="xs dim" id="heroNote" style="margin-top:18px"></p>
     </div>
@@ -499,6 +501,23 @@ a.maplink{display:inline-block;padding:5px 4px;margin:-5px -4px}
       <p class="xs dim" style="padding:10px 0 4px" data-i18n="live.foot">Updates through the day. Island time.</p>
     </div>
   </header>
+</div>
+
+<div class="wrap">
+<section id="more" style="padding:26px 0 0">
+  <div class="jump">
+    <a href="thailand.html">
+      <span class="ji" aria-hidden="true">🇹🇭</span>
+      <span><b data-i18n="jump.t1">The rest of Thailand</b><span class="d" data-i18n="jump.d1">Twelve places, where to stay and when to go</span></span>
+      <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="groups.html">
+      <span class="ji" aria-hidden="true">💬</span>
+      <span><b data-i18n="jump.t2">WhatsApp groups</b><span class="d" data-i18n="jump.d2">Groups for travellers, by place. Free to join</span></span>
+      <span class="arr" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</section>
 </div>
 
 <div class="wrap"><div class="band"><div class="grid">
@@ -517,21 +536,6 @@ a.maplink{display:inline-block;padding:5px 4px;margin:-5px -4px}
   <div class="head"><div><h2 data-i18n="topics.h2">Browse by topic</h2>
     <p data-i18n="topics.lead">Twelve topics. Tap one to see only what is on in it today.</p></div></div>
   <div class="topics pre" id="topicGrid"></div>
-</section>
-
-<section id="more" style="padding-top:0">
-  <div class="jump">
-    <a href="thailand.html">
-      <span class="ji" aria-hidden="true">🇹🇭</span>
-      <span><b data-i18n="jump.t1">The rest of Thailand</b><span class="d" data-i18n="jump.d1">Twelve places, where to stay and when to go</span></span>
-      <span class="arr" aria-hidden="true">&rarr;</span>
-    </a>
-    <a href="groups.html">
-      <span class="ji" aria-hidden="true">💬</span>
-      <span><b data-i18n="jump.t2">WhatsApp groups</b><span class="d" data-i18n="jump.d2">Groups for travellers, by place. Free to join</span></span>
-      <span class="arr" aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
 </section>
 
 <section id="today" style="padding-top:0">
@@ -632,7 +636,7 @@ en:{
  "nav.digest":"Daily digest","nav.cta":"Get today's list",
  "hero.h1":"Everything happening on the island, today.",
  "hero.sub":"Classes, ceremonies, jams, markets and parties across Koh Phangan — collected every morning, sorted by topic, and searchable by how you want to feel.",
- "hero.cta1":"Join the daily digest","hero.cta2":"Browse by topic",
+ "hero.cta2":"Browse by topic",
  "hero.note":"Free. {n} events listed this week across {m} topics.",
  "live.now":"<span class=\"pulse\"></span>On right now",
  "live.foot":"Updates through the day. Island time.",
@@ -679,7 +683,7 @@ en:{
  "foot.l1":"Add an event","foot.l2":"Sell classes","foot.l3":"Teach online",
  "foot.l4":"WhatsApp group","foot.l5":"Telegram",
  "foot.note":"© 2026 Koh Phangan Today · Surat Thani, Thailand · <a href=\"legal.html#privacy\">Privacy</a> · <a href=\"legal.html#terms\">Terms</a>",
- "nav.guide":"Island guide","nav.thailand":"Thailand","nav.groups":"WhatsApp groups","jump.t1":"The rest of Thailand","jump.d1":"Twelve places, where to stay and when to go","jump.t2":"WhatsApp groups","jump.d2":"Groups for travellers, by place. Free to join","nav.places":"Places","nav.food":"Where to eat","nav.services":"Bars &amp; services","nav.help":"Help",
+ "nav.guide":"Island guide","nav.thailand":"All of Thailand","nav.groups":"WhatsApp groups","jump.t1":"The rest of Thailand","jump.d1":"Twelve places, where to stay and when to go","jump.t2":"WhatsApp groups","jump.d2":"Groups for travellers, by place. Free to join","nav.places":"Places","nav.food":"Where to eat","nav.services":"Bars &amp; services","nav.help":"Help",
  "a11y.skip":"Skip to content",
  "nojs":"This page needs JavaScript to show today's listings.",
  "a11y.lang":"Language"
@@ -692,7 +696,7 @@ he:{
  "nav.digest":"הרשימה היומית","nav.cta":"לרשימה של היום",
  "hero.h1":"כל מה שקורה באי, היום.",
  "hero.sub":"שיעורים, טקסים, ג'אמים, שווקים ומסיבות מכל רחבי קופנגן — נאספים כל בוקר, מסודרים לפי נושא, ואפשר לחפש בהם לפי איך שבא לכם להרגיש.",
- "hero.cta1":"הצטרפו לרשימה היומית","hero.cta2":"עיון לפי נושא",
+ "hero.cta2":"עיון לפי נושא",
  "hero.note":"חינם. {n} אירועים השבוע, ב-{m} נושאים.",
  "live.now":"<span class=\"pulse\"></span>קורה עכשיו",
  "live.foot":"מתעדכן לאורך היום, לפי שעון האי.",
@@ -739,7 +743,7 @@ he:{
  "foot.l1":"הוספת אירוע","foot.l2":"מכירת שיעורים","foot.l3":"ללמד אונליין",
  "foot.l4":"קבוצת וואטסאפ","foot.l5":"טלגרם",
  "foot.note":"© 2026 Koh Phangan Today · קופנגן, סוראת תאני · <a href=\"legal.html?lang=he#privacy\">פרטיות</a> · <a href=\"legal.html?lang=he#terms\">תנאי שימוש</a>",
- "nav.guide":"מדריך האי","nav.thailand":"תאילנד","nav.groups":"קבוצות וואטסאפ","jump.t1":"כל השאר בתאילנד","jump.d1":"שנים עשר מקומות, איפה לישון ומתי לבוא","jump.t2":"קבוצות וואטסאפ","jump.d2":"קבוצות למטיילים, לפי מקום. חינם להצטרף","nav.places":"מקומות באי","nav.food":"איפה אוכלים","nav.services":"ברים ושירותים","nav.help":"עזרה",
+ "nav.guide":"מדריך האי","nav.thailand":"כל תאילנד","nav.groups":"קבוצות וואטסאפ","jump.t1":"כל השאר בתאילנד","jump.d1":"שנים עשר מקומות, איפה לישון ומתי לבוא","jump.t2":"קבוצות וואטסאפ","jump.d2":"קבוצות למטיילים, לפי מקום. חינם להצטרף","nav.places":"מקומות באי","nav.food":"איפה אוכלים","nav.services":"ברים ושירותים","nav.help":"עזרה",
  "a11y.skip":"דילוג לתוכן",
  "nojs":"הדף הזה צריך JavaScript כדי להציג את האירועים של היום.",
  "a11y.lang":"שפה"

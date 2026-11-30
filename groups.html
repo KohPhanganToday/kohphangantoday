@@ -78,6 +78,14 @@ h2.dest{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing
 .g .sub{color:var(--dim);font-size:12.5px;margin-top:2px}
 .g .join{flex:0 0 auto;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.42);
   color:var(--wa);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+/* A group that does not exist yet is still listed, so the whole shape is
+   visible - but as a dead card, not a button. No link, no pointer, no green. */
+.g.off{opacity:.42;cursor:default}
+.g.off:hover{border-color:var(--line);transform:none}
+.g.off .ic{background:#20454A}
+.g.off .ic svg{fill:#6E8C90}
+.g.off .join{background:none;border-color:var(--line);color:var(--dim);font-weight:500}
+.cnt{color:var(--dim);font-size:13px;font-weight:400;margin-inline-start:8px}
 .note{margin-top:38px;background:rgba(255,194,71,.07);border:1px solid rgba(255,194,71,.28);
   border-radius:12px;padding:17px 19px;font-size:14.5px;color:var(--sand);max-width:72ch}
 .none{margin-top:34px;border:1px dashed var(--line);border-radius:13px;padding:30px 24px;color:var(--dim);
@@ -114,8 +122,8 @@ footer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
   <main id="list"></main>
 
   <div class="note">
-    <span class="en"><b>Before you join:</b> in a WhatsApp group every member can see every other member's phone number, and anyone can post. If that is not for you, the daily list on this site needs no group and no sign-up.</span>
-    <span class="he"><b>לפני שמצטרפים:</b> בקבוצת וואטסאפ כל חבר רואה את מספר הטלפון של כל שאר החברים, וכל אחד יכול לכתוב. אם זה לא בשבילכם, הרשימה היומית באתר לא דורשת קבוצה ולא הרשמה.</span>
+    <span class="en"><b>The greyed-out ones are not open yet.</b> They are listed so you can see what is coming; only a card with a green button leads anywhere. <b>Before you join:</b> in a WhatsApp group every member can see every other member's phone number, and anyone can post. If that is not for you, the daily list on this site needs no group and no sign-up.</span>
+    <span class="he"><b>האפורות עוד לא נפתחו.</b> הן מופיעות כדי שתראו מה מתוכנן; רק כרטיס עם כפתור ירוק מוביל למשהו. <b>לפני שמצטרפים:</b> בקבוצת וואטסאפ כל חבר רואה את מספר הטלפון של כל שאר החברים, וכל אחד יכול לכתוב. אם זה לא בשבילכם, הרשימה היומית באתר לא דורשת קבוצה ולא הרשמה.</span>
   </div>
 
   <footer><p>
@@ -136,12 +144,10 @@ var WA='<svg viewBox="0 0 24 24" fill="#071F23" aria-hidden="true"><path d="M17.
 
 var T={
  en:{all:"All", by:"by destination", join:"Join the group",
-   empty:"No groups are open yet.",
-   emptyP:"They go up here the moment each one exists - nothing on this page is a button that leads nowhere.",
+   soon:"Not open yet", open1:"open", openN:"open",
    emptyF:"Nothing in that category yet."},
  he:{all:"הכל", by:"לפי יעד", join:"צרפו אותי לקבוצה",
-   empty:"עדיין לא נפתחו קבוצות.",
-   emptyP:"הן עולות לכאן ברגע שכל אחת קיימת — אין בדף הזה כפתור שלא מוביל לשום מקום.",
+   soon:"עוד לא נפתחה", open1:"פתוחה", openN:"פתוחות",
    emptyF:"בקטגוריה הזאת עדיין אין כלום."}
 };
 function t(k){ return T[LANG][k] }
@@ -153,10 +159,8 @@ function typeName(k){
 function renderChips(){
   var c=$("#chips"), out='<button class="chip" data-f="" aria-pressed="'+(FILTER===""?"true":"false")+'">'+esc(t("all"))+'</button>';
   (window.GROUP_TYPES||[]).forEach(function(ty){
-    // a filter with nothing behind it is not offered
-    var any=(window.GROUPS||[]).some(function(g){return g.t===ty.k && g.url});
-    if(!any) return;
-    out+='<button class="chip" data-f="'+ty.k+'" aria-pressed="'+(FILTER===ty.k?"true":"false")+'">'+esc(ty[LANG])+'</button>';
+    out+='<button class="chip" data-f="'+ty.k+'" aria-pressed="'+(FILTER===ty.k?"true":"false")+'">'
+      +ty.g+' '+esc(ty[LANG])+'</button>';
   });
   c.innerHTML=out;
   c.querySelectorAll(".chip").forEach(function(b){
@@ -165,24 +169,31 @@ function renderChips(){
 }
 
 function renderList(){
-  var L=LANG, live=(window.GROUPS||[]).filter(function(g){return g.url});
+  var L=LANG, all=(window.GROUPS||[]);
+  var shown=all.filter(function(g){ return !FILTER || g.t===FILTER });
   var m=$("#list");
-  if(!live.length){
-    m.innerHTML='<div class="none"><b>'+esc(t("empty"))+'</b><br>'+esc(t("emptyP"))+'</div>';
-    return;
-  }
-  var shown=live.filter(function(g){ return !FILTER || g.t===FILTER });
   if(!shown.length){ m.innerHTML='<div class="none">'+esc(t("emptyF"))+'</div>'; return }
   var out="";
   (window.GROUP_DESTS||[]).forEach(function(d){
     var rows=shown.filter(function(g){return g.d===d.id});
-    if(!rows.length) return;                 // a destination with no live group is left out
-    out+='<h2 class="dest">'+esc(d[L])+'</h2><div class="list">';
+    if(!rows.length) return;
+    var liveN=rows.filter(function(g){return g.url}).length;
+    out+='<h2 class="dest">'+esc(d[L])
+      +'<span class="cnt">'+(liveN? liveN+' '+(liveN===1?t("open1"):t("openN")) : t("soon"))+'</span></h2>'
+      +'<div class="list">';
     rows.forEach(function(g){
-      out+='<a class="g" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'
-        +'<span class="ic">'+WA+'</span>'
-        +'<span class="txt"><b>'+esc(g[L])+'</b><span class="sub">'+esc(typeName(g.t))+'</span></span>'
-        +'<span class="join">'+esc(t("join"))+'</span></a>';
+      var nm=esc(g[L]), ty=esc(typeName(g.t));
+      if(g.url){
+        out+='<a class="g" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'
+          +'<span class="ic">'+WA+'</span>'
+          +'<span class="txt"><b>'+nm+'</b><span class="sub">'+ty+'</span></span>'
+          +'<span class="join">'+esc(t("join"))+'</span></a>';
+      } else {
+        out+='<div class="g off" aria-disabled="true">'
+          +'<span class="ic">'+WA+'</span>'
+          +'<span class="txt"><b>'+nm+'</b><span class="sub">'+ty+'</span></span>'
+          +'<span class="join">'+esc(t("soon"))+'</span></div>';
+      }
     });
     out+='</div>';
   });
