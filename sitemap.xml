@@ -186,4 +186,18 @@
   <url><loc>https://kohphangantoday.com/groups.html</loc><changefreq>weekly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kohphangantoday.com/groups.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://kohphangantoday.com/groups.html?lang=he"/></url>
+  <url><loc>https://kohphangantoday.com/east.html</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohphangantoday.com/east.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kohphangantoday.com/east.html?lang=he"/></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=vietnam</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=india</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=nepal</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=laos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=cambodia</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=indonesia</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=philippines</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=srilanka</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=japan</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=china</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kohphangantoday.com/destination.html?d=singapore</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

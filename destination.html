@@ -104,7 +104,7 @@ footer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
       <button id="bEn" onclick="setLang('en',1)" aria-pressed="true">EN</button>
       <button id="bHe" onclick="setLang('he',1)" aria-pressed="false">&#1506;&#1489;</button>
     </div>
-    <a class="cta" href="thailand.html" id="navAll">All of Thailand</a>
+    <a class="cta" href="east.html" id="navAll">All of Asia</a>
   </div>
 </div></div>
 
@@ -127,12 +127,14 @@ var T={
      about:"About", facts:"The practical bits", back:"All twelve destinations",
      ctaH:"Know this place well?", ctaP:"We list what is actually there, not what reads well. If something here is wrong or out of date, tell us and it changes the same day.",
      missing:"We do not have that one.", missingP:"Here are the twelve we do cover.",
+     backC:"All twelve countries",
      note:"Koh Phangan is the only place with live listings so far - what is on today, where to eat, every business. The rest have the written guide while we build them out.",
      live:"Live listings", open:"Open Koh Phangan"},
  he:{areas:"איפה לישון", travel:"איך מגיעים", season:"מתי לבוא", cost:"כמה זה עולה",
      about:"על המקום", facts:"הפרטים המעשיים", back:"לכל שנים עשר היעדים",
      ctaH:"מכירים את המקום טוב?", ctaP:"אנחנו כותבים מה באמת יש שם, לא מה שנשמע טוב. אם משהו כאן לא מדויק או לא מעודכן, תגידו לנו וזה משתנה באותו יום.",
      missing:"את זה אין לנו.", missingP:"הנה שנים עשר היעדים שכן.",
+     backC:"לכל שתים עשרה המדינות",
      note:"קופנגן הוא היעד היחיד עם רשימות חיות בינתיים — מה קורה היום, איפה אוכלים, כל העסקים. לשאר יש בינתיים את המדריך הכתוב, בזמן שאנחנו בונים אותם.",
      live:"רשימות חיות", open:"לפתוח את קופנגן"}
 };
@@ -142,15 +144,20 @@ function render(){
   var d=dest(ID), L=LANG, m=$("#main");
   if(!d){
     m.innerHTML='<div class="missing"><h1>'+esc(t("missing"))+'</h1><p>'+esc(t("missingP"))+'</p>'
-      +'<p style="margin-top:22px"><a class="cta" href="thailand.html">'+esc(t("back"))+'</a></p></div>';
+      +'<p style="margin-top:22px"><a class="cta" href="east.html">'+esc(t("backC"))+'</a> '
+      +'<a class="cta ghost" href="thailand.html">'+esc(t("back"))+'</a></p></div>';
     document.title="Thailand — Koh Phangan Today";
     return;
   }
   var c=d[L];
   // Koh Phangan has the whole site already; this page never stands in for it
   if(d.live){ location.replace("index.html"+(L==="he"?"?lang=he":"")); return }
+  // a country that already has its own list of places goes straight there
+  if(d.more){ location.replace(d.more+(L==="he"?"?lang=he":"")); return }
 
-  var h='<a class="back" href="thailand.html">&larr; '+esc(t("back"))+'</a>';
+  var isC=(d.kind==="country");
+  var upHref=isC?"east.html":"thailand.html", upText=isC?t("backC"):t("back");
+  var h='<a class="back" href="'+upHref+'">&larr; '+esc(upText)+'</a>';
   h+='<div class="hero"><div class="kicker">'+esc((window.REGIONS[d.r]||{})[L]||"")+'</div>'
     +'<h1>'+esc(c.n)+'</h1><p class="tag">'+esc(c.tag)+'</p></div>';
   h+='<section class="body"><h2>'+esc(t("about"))+'</h2>';
@@ -169,8 +176,9 @@ function render(){
   h+='<div class="note">'+esc(t("note"))+'</div>';
   h+='<div class="cbox"><h2>'+esc(t("ctaH"))+'</h2><p>'+esc(t("ctaP"))+'</p>'
     +'<div class="row"><a class="cta" href="index.html">'+esc(t("open"))+'</a>'
-    +'<a class="cta ghost" href="thailand.html">'+esc(t("back"))+'</a></div></div>';
-  h+='</section><footer><p><a href="index.html">Koh Phangan Today</a> &middot; <a href="thailand.html">Thailand</a> &middot; <a href="groups.html">'
+    +'<a class="cta ghost" href="'+upHref+'">'+esc(upText)+'</a></div></div>';
+  h+='</section><footer><p><a href="index.html">Koh Phangan Today</a> &middot; <a href="east.html">'
+    +(L==="he"?"אסיה":"Asia")+'</a> &middot; <a href="thailand.html">Thailand</a> &middot; <a href="groups.html">'
     +(L==="he"?"קבוצות וואטסאפ":"WhatsApp groups")+'</a> &middot; <a href="guide.html">'
     +(L==="he"?"מדריך האי":"The island guide")+'</a> &middot; <a href="legal.html">'
     +(L==="he"?"פרטיות ותנאים":"Privacy &amp; terms")+'</a></p></footer>';
@@ -180,7 +188,8 @@ function render(){
   document.title=title;
   $("#mDesc").content=c.tag; $("#mOgT").content=c.n; $("#mOgD").content=c.tag;
   $("#mCanon").href="https://kohphangantoday.com/destination.html?d="+d.id;
-  $("#navAll").textContent = L==="he" ? "כל תאילנד" : "All of Thailand";
+  $("#navAll").textContent = L==="he" ? "כל אסיה" : "All of Asia";
+  $("#navAll").href = "east.html";
 }
 
 function setLang(l,push){
